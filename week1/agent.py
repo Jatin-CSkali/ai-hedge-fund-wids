@@ -54,9 +54,15 @@ def run(question: str, max_steps: int = 6) -> Verdict:
             messages.append(ToolMessage(content=str(result), tool_call_id=call["id"]))
 
     # Second pass: force the final answer into our Pydantic schema
-    return llm.with_structured_output(Verdict).invoke(
-        messages + [HumanMessage("Give your final answer in the required format.")]
+    return llm.with_structured_output(Verdict, method="json_mode").invoke(
+        messages + [HumanMessage(
+            "Using only the information gathered above, return a valid JSON object with these exact keys:\n"
+            '- "verdict": short answer string\n'
+            '- "numbers_used": JSON object of the exact numbers used (or {} if unavailable)\n'
+            '- "reasoning": one-line explanation string'
+        )]
     )
+
 
 
 if __name__ == "__main__":
