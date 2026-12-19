@@ -4,7 +4,7 @@ I tested `week1/agent.py` using Groq (`openai/gpt-oss-120b`) on *"Is TCS more pr
 - Initially Faced some bugs in the code , completed the remaining code .
 - Got to know yf.Ticker(ticker).info() can help us for the required data .
 - Learned about use of *'@tool'*
-- Got this as the final answer from Groq
+- Got this as the final answer from *'Agent'*
 ```
 Q: Is TCS more profitable than Infosys right now?
   [tool] get_ratios({'ticker': 'TCS.NS'})
