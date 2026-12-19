@@ -13,9 +13,9 @@ Q: Is TCS more profitable than Infosys right now?
   "verdict": "TCS is more profitable than Infosys",
   "numbers_used": {
     "TCS_profit_margin_pct": 18.22,
-    "Infosys_profit_margin_pct": 16.217000000000002
+    "Infosys_profit_margin_pct": 16.22
   },
-  "reasoning": "TCS has a higher profit margin (18.22% vs 16.217%)"
+  "reasoning": "TCS has a higher profit margin (18.22%) than Infosys (16.22%)."
 }
 ```
 
@@ -25,6 +25,6 @@ Q: Is TCS more profitable than Infosys right now?
 - When I tested it on metrics our tools don't have (ROE and revenue growth), it honestly said the data wasn't available and returned `{}` instead of guessing.
 
 **Where it fell short or needed help**
-- Getting clean Pydantic output wasn't automatic; I had to switch to `method="json_mode"` and explicitly list the JSON keys in the prompt so the model wouldn't break the format.
 - It judged "more profitable" purely on net profit margin (`profitMargins`) because that's all `get_ratios` returns, without noting that operating margin or ROE were missing.
-- It blindly copies raw tool quirks—like keeping `16.217000000000002` unrounded in `numbers_used`, and trusting `yfinance` fields like `debtToEquity` (`9.83` / `8.567`), which look like percentages rather than ratios and could easily confuse the model if not labelled properly.
+- Getting clean Pydantic output wasn't automatic; I had to switch to `method="json_mode"` and explicitly list the JSON keys in the prompt so the model wouldn't break the format.
+

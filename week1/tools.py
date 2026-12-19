@@ -32,7 +32,7 @@ def get_ratios(ticker: str) -> dict:
     return {
         "ticker": ticker,
         "pe_ratio": pe if pe is not None else "N/A",
-        "profit_margin_pct": profit_margin * 100 if profit_margin is not None else "N/A",
+        "profit_margin_pct": round(profit_margin * 100,2) if profit_margin is not None else "N/A",
         "debt_to_equity": debt_to_equity if debt_to_equity is not None else "N/A",
     }   
     # raise NotImplementedError("Finish get_ratios in week1/tools.py")
