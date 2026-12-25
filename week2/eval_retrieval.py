@@ -53,6 +53,9 @@ def evaluate(retriever, items: list[dict], k: int) -> dict:
 
 
 if __name__ == "__main__":
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from common.console import utf8_console
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("ticker")
     ap.add_argument("--kinds", nargs="+", default=["bm25", "dense"])

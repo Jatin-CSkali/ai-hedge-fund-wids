@@ -22,6 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(REPO_ROOT))
 sys.path.append(str(REPO_ROOT / "week2"))
 from common.agent_loop import run_agent  # noqa: E402
+from common.console import utf8_console  # noqa: E402
 from common.llm import get_llm  # noqa: E402
 from retriever import get_retriever  # noqa: E402
 
@@ -57,7 +58,8 @@ def make_tools(kind: str = "bm25"):
         if t not in retrievers:
             retrievers[t] = get_retriever(t, kind)
         hits = retrievers[t].search(query, k=4)
-        return [{"page": h["page"], "text": h["text"]} for h in hits]
+        # cut each passage so 4 of them stay small (free-tier token limits)
+        return [{"page": h["page"], "text": h["text"][:900]} for h in hits]
 
     return [search_annual_report]
 
@@ -66,7 +68,7 @@ SYSTEM = """You are a sell-side equity research analyst covering Indian companie
 You can only learn about the company through the search_annual_report tool.
 
 Rules:
-- Search at least 4 times with different queries before you decide. Cover: revenue growth,
+- Search 4 to 6 times with different queries before you decide. Cover: revenue growth,
   profitability or margins, balance sheet or debt, cash flow, key risks, and management's outlook.
 - Every number and claim you use must come from a passage the tool returned, and you must
   give that passage's page number. If you could not find something, say so. Never fill gaps
@@ -97,11 +99,12 @@ def analyse(ticker: str, kind: str = "bm25", verbose: bool = True):
     question = (f"Write a fundamental analysis of {ticker.upper()} based on its annual report. "
                 f"Use ticker '{ticker.upper()}' when you call the tool.")
     report, trace = run_agent(get_llm(), make_tools(kind), SYSTEM, question,
-                              FundamentalReport, max_steps=8, verbose=verbose)
+                              FundamentalReport, max_steps=6, verbose=verbose)
     return report, trace
 
 
 if __name__ == "__main__":
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("ticker", nargs="?", default="TCS")
     ap.add_argument("--retriever", default="bm25", choices=["bm25", "dense", "hybrid"])

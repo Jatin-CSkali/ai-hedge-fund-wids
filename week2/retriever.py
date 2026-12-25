@@ -117,6 +117,9 @@ def get_retriever(ticker: str, kind: str = "bm25"):
 
 
 if __name__ == "__main__":
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from common.console import utf8_console
+    utf8_console()
     # quick manual test: python week2/retriever.py TCS "employee attrition rate"
     ticker = sys.argv[1] if len(sys.argv) > 1 else "TCS"
     query = sys.argv[2] if len(sys.argv) > 2 else "revenue growth"
