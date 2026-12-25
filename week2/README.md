@@ -81,6 +81,8 @@ python week2/fundamental_agent.py <NAME> --retriever dense      # or bm25, which
 | `No chunks for X` | Use the same `--ticker` name in every command. |
 | `pip install` fails on `fastembed` / `onnxruntime` (Windows) | Install the Microsoft Visual C++ Redistributable (x64), restart, and install again. Still failing? Use Python 3.11 or 3.12 in your venv, or do this week on Colab. |
 | A 300+ page PDF takes a while | Normal. `ingest.py` prints progress every 50 pages. |
+| Dense search "hangs" the first time | It's embedding ~1,000 chunks, which takes 2–5 min on a laptop CPU. It prints progress and saves the result, so later runs are instant. |
+| ₹ shows up as "H" or odd symbols in chunks | Some PDFs use custom fonts for ₹. Note it in your `notes.md`; search for "crore" instead. |
 
 ## Submit
 Push `week2/` (your code, `notes.md`, `outputs/`) to your repo and share the link in the group. **Don't push the PDF or `.env`.**
