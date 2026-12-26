@@ -7,12 +7,12 @@ langchain>=0.3
 langchain-groq
 langchain-ollama
 # week 2
-pypdf
+pypdf>=4
 rank_bm25
-fastembed
+fastembed>=0.5
 # week 3
-mcp
-langchain-mcp-adapters
+mcp>=1.9
+langchain-mcp-adapters>=0.1.0
 feedparser
 # checking your work
 pytest

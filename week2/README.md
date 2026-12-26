@@ -79,6 +79,10 @@ python week2/fundamental_agent.py <NAME> --retriever dense      # or bm25, which
 | Groq `429` / `413` / rate limit | Wait a minute, or set `GROQ_MODEL=openai/gpt-oss-20b` in `.env`, or re-ingest with `--chunk-size 800`. |
 | fastembed download hangs | First run downloads ~70 MB. On campus wifi it can be slow; try once on mobile data. |
 | `No chunks for X` | Use the same `--ticker` name in every command. |
+| `pip install` fails on `fastembed` / `onnxruntime` (Windows) | Install the Microsoft Visual C++ Redistributable (x64), restart, and install again. Still failing? Use Python 3.11 or 3.12 in your venv, or do this week on Colab. |
+| A 300+ page PDF takes a while | Normal. `ingest.py` prints progress every 50 pages. |
+| Dense search "hangs" the first time | It's embedding ~1,000 chunks, which takes 2–5 min on a laptop CPU. It prints progress and saves the result, so later runs are instant. |
+| ₹ shows up as "H" or odd symbols in chunks | Some PDFs use custom fonts for ₹. Note it in your `notes.md`; search for "crore" instead. |
 
 ## Submit
 Push `week2/` (your code, `notes.md`, `outputs/`) to your repo and share the link in the group. **Don't push the PDF or `.env`.**

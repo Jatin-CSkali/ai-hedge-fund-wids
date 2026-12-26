@@ -19,6 +19,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(REPO_ROOT))
 sys.path.append(str(REPO_ROOT / "week3"))
 from common.agent_loop import arun_agent  # noqa: E402
+from common.console import utf8_console  # noqa: E402
 from common.llm import get_llm  # noqa: E402
 from mcp_config import SERVERS  # noqa: E402
 
@@ -30,7 +31,7 @@ class TechnicalView(BaseModel):
     trend: Literal["uptrend", "sideways", "downtrend"]
     momentum: Literal["strong", "neutral", "weak"]
     signal: Literal["bullish", "neutral", "bearish"]
-    key_numbers: dict = Field(description="The exact indicator values the view is based on")
+    key_numbers: list[str] = Field(description="The exact indicator values the view is based on, e.g. 'RSI(14) = 62.4'")
     reasoning: str = Field(description="2 to 3 sentences")
 
 
@@ -57,7 +58,7 @@ momentum (RSI: above 70 is overbought, below 30 is oversold; MACD above its sign
 and give a signal. Use only the numbers the tool returned. If a value is missing, say so."""
 
 SENT_SYSTEM = """You are a news-sentiment analyst for Indian equities.
-Call get_news_headlines with the company's full name. Then score every headline that is
+Call get_news_headlines with the company's full name and its NSE ticker. Then score every headline that is
 actually about this company from -2 to +2 for how it affects the STOCK (not how nice it sounds).
 Skip headlines that only mention the company in passing, and ignore market-wide news unless it
 names the company. If there are fewer than 3 relevant headlines, the signal must be neutral."""
@@ -90,7 +91,7 @@ async def main(ticker: str, company: str):
 
     print("\n== Sentiment Analyst ==")
     sent, trace = await arun_agent(llm, sent_tools, SENT_SYSTEM,
-                                   f"What is the news sentiment on {company} over the last 7 days?",
+                                   f"What is the news sentiment on {company} (ticker {ticker}) over the last 7 days?",
                                    SentimentView)
     print(sent.model_dump_json(indent=2))
     problems = check_sentiment(sent, trace)
@@ -106,6 +107,7 @@ async def main(ticker: str, company: str):
 
 
 if __name__ == "__main__":
+    utf8_console()
     t = sys.argv[1] if len(sys.argv) > 1 else "TCS.NS"
     c = sys.argv[2] if len(sys.argv) > 2 else "Tata Consultancy Services"
     asyncio.run(main(t, c))

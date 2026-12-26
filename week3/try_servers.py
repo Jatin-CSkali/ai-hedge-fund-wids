@@ -14,6 +14,9 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 sys.path.append(str(Path(__file__).resolve().parent))
 from mcp_config import SERVERS  # noqa: E402
 
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from common.console import utf8_console  # noqa: E402
+
 
 async def main(ticker: str, company: str):
     client = MultiServerMCPClient(SERVERS)
@@ -27,11 +30,12 @@ async def main(ticker: str, company: str):
     print(await by_name["get_technical_snapshot"].ainvoke({"ticker": ticker}))
 
     print(f"\nget_news_headlines({company}):")
-    res = await by_name["get_news_headlines"].ainvoke({"company_name": company, "days": 7})
+    res = await by_name["get_news_headlines"].ainvoke({"company_name": company, "ticker": ticker, "days": 7})
     print(str(res)[:1500])
 
 
 if __name__ == "__main__":
+    utf8_console()
     t = sys.argv[1] if len(sys.argv) > 1 else "TCS.NS"
     c = sys.argv[2] if len(sys.argv) > 2 else "Tata Consultancy Services"
     asyncio.run(main(t, c))

@@ -63,8 +63,17 @@ class DenseRetriever:
             self._model = TextEmbedding(self.MODEL_NAME)
         return self._model
 
-    def _build(self) -> np.ndarray:
-        vectors = self.embed([c["text"] for c in self.chunks])
+    def _build(self, batch: int = 64) -> np.ndarray:
+        texts = [c["text"] for c in self.chunks]
+        if len(texts) > batch:
+            print(f"Embedding {len(texts)} chunks. A full annual report takes ~2-5 min on a laptop CPU, "
+                  "only the first time (it's saved after).")
+        parts = []
+        for i in range(0, len(texts), batch):
+            parts.append(self.embed(texts[i:i + batch]))
+            if len(texts) > batch:
+                print(f"  {min(i + batch, len(texts))}/{len(texts)}")
+        vectors = np.vstack(parts)
         if self.cache:
             self.cache.parent.mkdir(parents=True, exist_ok=True)
             np.save(self.cache, vectors)
@@ -117,6 +126,9 @@ def get_retriever(ticker: str, kind: str = "bm25"):
 
 
 if __name__ == "__main__":
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from common.console import utf8_console
+    utf8_console()
     # quick manual test: python week2/retriever.py TCS "employee attrition rate"
     ticker = sys.argv[1] if len(sys.argv) > 1 else "TCS"
     query = sys.argv[2] if len(sys.argv) > 2 else "revenue growth"

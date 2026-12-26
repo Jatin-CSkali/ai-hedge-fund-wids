@@ -31,6 +31,8 @@ def load_pdf_pages(pdf_path: str | Path) -> list[dict]:
         except Exception:  # one broken page shouldn't kill the whole report
             text = ""
         pages.append({"page": i, "text": clean_text(text)})
+        if i % 50 == 0:
+            print(f"  read {i}/{len(reader.pages)} pages...")  # big reports take a minute or two
     if sum(len(p["text"]) for p in pages) < 1000:
         print("WARNING: almost no text came out. This PDF is probably scanned images. "
               "Pick a different report (most NIFTY 50 reports are fine).")
@@ -95,6 +97,9 @@ def load_chunks(ticker: str) -> list[dict]:
 
 
 if __name__ == "__main__":
+    sys.path.append(str(Path(__file__).resolve().parents[1]))
+    from common.console import utf8_console
+    utf8_console()
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", required=True, help="path to the annual report PDF")
     ap.add_argument("--ticker", required=True, help="short name, e.g. TCS (no .NS needed here)")

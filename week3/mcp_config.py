@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 
 
 def _server(file: str) -> dict:
-    return {"command": sys.executable, "args": [str(HERE / file)], "transport": "stdio", "env": dict(os.environ)}
+    return {"command": sys.executable, "args": [str(HERE / file)], "transport": "stdio", "env": {**os.environ, "PYTHONIOENCODING": "utf-8"}}
 
 
 SERVERS = {

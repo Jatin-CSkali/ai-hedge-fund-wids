@@ -13,6 +13,7 @@ which writes to stderr.
 """
 import contextlib
 import sys
+import time
 from pathlib import Path
 
 import yfinance as yf
@@ -28,9 +29,22 @@ def log(*args):
     print(*args, file=sys.stderr)
 
 
-def fetch_prices(ticker: str, period: str = "1y"):
-    with contextlib.redirect_stdout(sys.stderr):  # libraries that print would break MCP
-        return yf.Ticker(ticker).history(period=period, auto_adjust=True)
+def fetch_prices(ticker: str, period: str = "1y", tries: int = 3):
+    """Yahoo sometimes says 'Too Many Requests' or returns nothing for a moment, so we retry."""
+    last_error = None
+    for attempt in range(tries):
+        try:
+            with contextlib.redirect_stdout(sys.stderr):  # libraries that print would break MCP
+                df = yf.Ticker(ticker).history(period=period, auto_adjust=True)
+            if not df.empty:
+                return df
+        except Exception as e:
+            last_error = e
+        log(f"[technical] {ticker}: attempt {attempt + 1} failed, retrying...")
+        time.sleep(2 * (attempt + 1))
+    if last_error:
+        raise last_error
+    return df
 
 
 @mcp.tool()

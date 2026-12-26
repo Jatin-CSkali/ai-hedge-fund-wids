@@ -74,7 +74,8 @@ python week3/analysts.py TCS.NS "Tata Consultancy Services"
 | Server hangs or "connection closed" | You added a `print()` inside a server file. Servers talk over stdout, so use `log()` instead. |
 | `asyncio.run() cannot be called from a running event loop` | You're in Jupyter/Colab. Use `await main("TCS.NS", "Tata Consultancy Services")` instead. |
 | `No price data for X.NS` | Check the ticker on finance.yahoo.com (e.g. `M&M.NS`, `BAJAJ-AUTO.NS`). |
-| 0 headlines | Use the full company name, try `days=14`. Google News sometimes blocks very fast repeated calls, so wait a minute. |
+| 0 headlines | Use the full company name and pass the ticker (it falls back to Yahoo news), or try `days=14`. Google News sometimes blocks very fast repeated calls, so wait a minute. |
+| `UnicodeEncodeError` on Windows | Shouldn't happen any more (we force UTF-8). If it does, run `set PYTHONIOENCODING=utf-8` first. |
 | Groq rate limit | Same as Week 2: wait, or use `openai/gpt-oss-20b`. |
 
 ## Submit

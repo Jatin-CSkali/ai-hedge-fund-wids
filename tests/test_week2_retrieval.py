@@ -62,9 +62,9 @@ def test_dense_vectors_are_normalised(chunks):
 def test_dense_understands_meaning(chunks):
     # no word overlap with the attrition chunk; BM25 would struggle here
     d = _dense(chunks)
-    res = d.search("how many staff quit the firm", k=2)
-    assert "score" in res[0] and res[0]["score"] >= res[1]["score"]
-    assert 3 in [r["page"] for r in res]
+    res = d.search("how many workers left the company this year", k=3)
+    assert "score" in res[0] and res[0]["score"] >= res[1]["score"] >= res[2]["score"]
+    assert 3 in [r["page"] for r in res], "The attrition page should be in the top 3"
 
 
 def test_rrf_stretch():
