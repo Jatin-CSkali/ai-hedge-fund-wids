@@ -1,0 +1,92 @@
+{
+  "technical": {
+    "ticker": "TITAN.NS",
+    "trend": "uptrend",
+    "momentum": "neutral",
+    "signal": "bullish",
+    "key_numbers": [
+      "last_close = 4776.0",
+      "sma_50 = 4658.43",
+      "sma_200 = 4546.61",
+      "above_sma_50 = true",
+      "above_sma_200 = true",
+      "golden_cross = true",
+      "rsi_14 = 53.03",
+      "macd = 24.436",
+      "macd_signal = 19.926",
+      "macd_above_signal = true",
+      "volume_vs_20d_avg = 0.31",
+      "drawdown_pct = -7.61"
+    ],
+    "reasoning": "The price is above both the 50\u2011day and 200\u2011day SMAs and a golden\u2011cross is present, indicating an uptrend. MACD is above its signal line, giving positive momentum, while RSI sits in the neutral band. The 1\u2011year drawdown is only -7.61%, well below the -20% warning level."
+  },
+  "sentiment": {
+    "company": "Titan Company Limited",
+    "scored_headlines": [
+      {
+        "title": "Titan FY26 Revenue Crosses \u20b976,078 Cr; Analysts Bullish on Gold Import Duty Tailwinds",
+        "score": 2,
+        "why": "Earnings beat and bullish analyst view should lift the stock"
+      },
+      {
+        "title": "Titan Eye+ Unveils \u2018Your World in Focus\u2019 Campaign",
+        "score": 1,
+        "why": "New marketing push can boost brand demand"
+      },
+      {
+        "title": "Titan stock faces INR 1.42 crore GST order in West Bengal",
+        "score": -2,
+        "why": "Significant tax liability hurts profitability"
+      },
+      {
+        "title": "Titan Company Shares Decline 1.42% Amid Broader Market Weakness",
+        "score": 0,
+        "why": "Price move driven by market, not company fundamentals"
+      },
+      {
+        "title": "Titan Company TITAN Trading Window Closure December 2026",
+        "score": 0,
+        "why": "Administrative notice, no direct price impact"
+      },
+      {
+        "title": "Titan Company Limited Market Cap \u2013 NSE:TITAN",
+        "score": 0,
+        "why": "Pure data point, neutral effect"
+      },
+      {
+        "title": "Titan Company shares rise over 1% despite weak broader market",
+        "score": 1,
+        "why": "Positive price movement despite market weakness"
+      },
+      {
+        "title": "Titan Company Ltd \u2013 Share Price, Fundamentals & Ratios",
+        "score": 0,
+        "why": "Generic fundamentals snapshot, neutral"
+      },
+      {
+        "title": "Titan Co Receives Tax Order For FY2022-23 In West Bengal",
+        "score": -2,
+        "why": "Additional tax order reduces earnings"
+      },
+      {
+        "title": "Weekly Recap: Titan finalizes debenture placement and redeems commercial paper",
+        "score": 1,
+        "why": "Successful debt financing improves liquidity"
+      },
+      {
+        "title": "1 paisa per 8-gram coin: GRT Jewellers beats Titan, Malabar Gold in Tamil Nadu\u2019s Annan Seer Thittam tender",
+        "score": -1,
+        "why": "Loss in state tender indicates competitive pressure"
+      }
+    ],
+    "overall_score": 0.0,
+    "signal": "neutral",
+    "main_themes": [
+      "Strong FY26 revenue beat and bullish analyst outlook",
+      "Regulatory and tax orders in West Bengal",
+      "New product/marketing initiatives and financing activity"
+    ],
+    "reasoning": "Titan posted a robust FY26 revenue figure that lifted analyst sentiment (+2) and launched a new Eye+ campaign (+1), but it also faced two sizeable tax/GST orders in West Bengal (-2 each) and a competitive tender loss (-1). The positive earnings and financing news are largely offset by the regulatory setbacks, leaving the net impact on the stock neutral."
+  },
+  "sentiment_problems": []
+}

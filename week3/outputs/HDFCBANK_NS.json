@@ -1,0 +1,67 @@
+{
+  "technical": {
+    "ticker": "HDFCBANK.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "last_close = 859.8",
+      "sma_50 = 800.62",
+      "sma_200 = 768.4",
+      "rsi_14 = 56.36",
+      "macd = 16.359",
+      "macd_signal = 22.012",
+      "drawdown_pct = -12.74"
+    ],
+    "reasoning": "The price is above both the 50\u2011day and 200\u2011day SMAs and a golden cross is present, indicating an uptrend. However, the MACD is below its signal line and the RSI is only mid\u2011range, suggesting weakening momentum. The drawdown is modest at -12.74%, well below the 20% warning threshold."
+  },
+  "sentiment": {
+    "company": "HDFC Bank",
+    "scored_headlines": [
+      {
+        "title": "Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list",
+        "score": -2,
+        "why": "Bank singled out as a drag on the index, negative for share price"
+      },
+      {
+        "title": "HDFC Bank Ltd Analyst Targets Reach \u20b91,270, Not \u20b93,000",
+        "score": -1,
+        "why": "Analyst cuts target sharply, implying weaker expectations"
+      },
+      {
+        "title": "Kotak, ICICI, HDFC, Federal Bank, KVB shares: Why foreign investors are buying India\u2019s bank stocks; top picks",
+        "score": 1,
+        "why": "Foreign investors buying HDFC Bank, supportive for price"
+      },
+      {
+        "title": "Emkay\u2019s top stock picks for 2027: HDFC Bank, Adani Ports, 9 others with up to 37% upside potential - Add to cart",
+        "score": 2,
+        "why": "Highlighted as a top pick with large upside, strong bullish cue"
+      },
+      {
+        "title": "HDFC Bank falls Thursday, still outperforms market",
+        "score": -1,
+        "why": "Shares fell, but outperformed market, modest negative impact"
+      },
+      {
+        "title": "HDFC Bank (HDB) Down 0.2%: GF Value $25.00 vs $28.16",
+        "score": -1,
+        "why": "Small price dip and lower intrinsic value estimate"
+      },
+      {
+        "title": "HDFC Bank, ICICI Bank to Kotak: Why Nuvama favours large private banks over NBFCs",
+        "score": 1,
+        "why": "Article argues large private banks are preferred, positive perception"
+      }
+    ],
+    "overall_score": -0.14,
+    "signal": "neutral",
+    "main_themes": [
+      "stock price movement",
+      "analyst and stock\u2011picker outlook",
+      "foreign investor interest"
+    ],
+    "reasoning": "Seven relevant headlines were found. Two headlines point to a negative impact (a Nifty\u2011loser list and a lowered analyst target), three are positive (foreign investors buying, Emkay top\u2011pick, Nuvama\u2019s preference for large private banks), and two are mixed (a modest price dip and a fall that still outperformed the market). The net average score is slightly negative (\u20110.14), indicating a marginal bearish tilt but not enough to be decisive; therefore the overall signal is neutral."
+  },
+  "sentiment_problems": []
+}

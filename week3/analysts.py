@@ -55,7 +55,8 @@ class SentimentView(BaseModel):
 TECH_SYSTEM = """You are a technical analyst for Indian equities.
 Call get_technical_snapshot for the ticker, then judge trend (price vs the 50 and 200-day averages),
 momentum (RSI: above 70 is overbought, below 30 is oversold; MACD above its signal line is positive),
-and give a signal. Use only the numbers the tool returned. If a value is missing, say so."""
+and give a signal. Use only the numbers the tool returned. If a value is missing, say so.
+Also call get_drawdown: a fall of more than 20% from the 1-year peak is a warning sign for the trend."""
 
 SENT_SYSTEM = """You are a news-sentiment analyst for Indian equities.
 Call get_news_headlines with the company's full name and its NSE ticker. Then score every headline that is

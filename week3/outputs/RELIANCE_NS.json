@@ -1,0 +1,88 @@
+{
+  "technical": {
+    "ticker": "RELIANCE.NS",
+    "trend": "downtrend",
+    "momentum": "weak",
+    "signal": "bearish",
+    "key_numbers": [
+      "last_close = 1228.8",
+      "sma_50 = 1284.34",
+      "sma_200 = 1307.27",
+      "rsi_14 = 29.97",
+      "macd = -23.074",
+      "macd_signal = -12.723",
+      "drawdown_pct = -22.47"
+    ],
+    "reasoning": "The price is below both the 50\u2011day and 200\u2011day SMAs, indicating a downtrend. RSI is below 30 (oversold) but MACD remains below its signal line, showing negative momentum, and the 1\u2011year drawdown exceeds 20\u202f%."
+  },
+  "sentiment": {
+    "company": "Reliance Industries",
+    "scored_headlines": [
+      {
+        "title": "LCC Projects Bags \u20b946.97 Crore Reliance Industries Contract With 180-Day Execution Deadline; What Investors Should Know",
+        "score": 1,
+        "why": "Direct contract award adds revenue"
+      },
+      {
+        "title": "Stock markets trim most of sharp early losses amid buying in SBI, Reliance Industries",
+        "score": 1,
+        "why": "Buying pressure on the stock"
+      },
+      {
+        "title": "LCC Projects Secures \u20b946.97 Crore Construction Order From Reliance Industries",
+        "score": 1,
+        "why": "Direct contract award adds revenue"
+      },
+      {
+        "title": "Key facts: Reliance \u20b9469.7m LCC order; adds 1.84m subscribers; adds 673,198 M2M links",
+        "score": 1,
+        "why": "Positive operational news from contract"
+      },
+      {
+        "title": "LCC Projects bags \u20b946.97 crore order from Reliance Industries",
+        "score": 1,
+        "why": "Direct contract award adds revenue"
+      },
+      {
+        "title": "LCC Projects Gets Service Order From Reliance Industries For Contract Value Of 469.7 Million Rupees",
+        "score": 1,
+        "why": "Direct contract award adds revenue"
+      },
+      {
+        "title": "Reliance Industries Takes Direct Ownership of Network18 Following Promoter Share Transfer",
+        "score": 1,
+        "why": "Strategic acquisition strengthens media foothold"
+      },
+      {
+        "title": "Former bureaucrat seeks disclosure of Reliance Industries\u2019 Rs 16,371 crore gas pact",
+        "score": -1,
+        "why": "Regulatory scrutiny could affect valuation"
+      },
+      {
+        "title": "Hathway Cable And Datacom Says Reliance Industries Intend To Acquire Up to 935.7 Million Shares Via Inter-SE Transfer",
+        "score": 1,
+        "why": "Share\u2011buy\u2011back indicates confidence"
+      },
+      {
+        "title": "Reliance Industries slides Thursday, outperforms competitors",
+        "score": -1,
+        "why": "Short\u2011term price weakness"
+      },
+      {
+        "title": "Ex-bureaucrat seeks disclosure of \u20b916,371 cr RIL gas migration settlement",
+        "score": -1,
+        "why": "Regulatory issue repeats, negative impact"
+      }
+    ],
+    "overall_score": 0.5,
+    "signal": "bullish",
+    "main_themes": [
+      "Large service contract awards",
+      "Strategic ownership/acquisition moves",
+      "Regulatory scrutiny over gas pact",
+      "Share\u2011buy\u2011back / market buying pressure"
+    ],
+    "reasoning": "The week was dominated by several sizable service contracts (\u2248\u202f\u20b947\u202fcr) and a share\u2011buy\u2011back intention, both of which are positive for earnings and signal confidence, pushing the sentiment bullish. However, ongoing regulatory questions around a massive gas\u2011pact settlement and a brief price dip introduce a modest negative offset."
+  },
+  "sentiment_problems": []
+}

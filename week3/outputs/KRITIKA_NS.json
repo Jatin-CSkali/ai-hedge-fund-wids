@@ -1,0 +1,27 @@
+{
+  "technical": {
+    "ticker": "KRITIKA.NS",
+    "trend": "downtrend",
+    "momentum": "weak",
+    "signal": "bearish",
+    "key_numbers": [
+      "last_close = 4.35",
+      "sma_50 = 4.82",
+      "sma_200 = 5.48",
+      "rsi_14 = 25.83",
+      "macd = -0.143",
+      "macd_signal = -0.114",
+      "drawdown_pct = -41.61"
+    ],
+    "reasoning": "Price is below both the 50\u2011day (4.82) and 200\u2011day (5.48) SMAs, indicating a downtrend, and the MACD (-0.143) is under its signal line (-0.114), confirming negative momentum. RSI is 25.83, showing oversold conditions, but the 41.6% drawdown from the 1\u2011year high reinforces a bearish outlook."
+  },
+  "sentiment": {
+    "company": "Kritika Wires",
+    "scored_headlines": [],
+    "overall_score": 0.0,
+    "signal": "neutral",
+    "main_themes": [],
+    "reasoning": "Only one headline was found in the last 7 days and it merely mentions the market\u2011cap of Kritika Wires without any substantive news about the company's performance, contracts, earnings, or other stock\u2011moving events. Since fewer than three relevant headlines are available, the sentiment signal defaults to neutral."
+  },
+  "sentiment_problems": []
+}

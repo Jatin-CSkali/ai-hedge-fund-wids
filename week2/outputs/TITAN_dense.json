@@ -1,0 +1,63 @@
+{
+  "report": {
+    "ticker": "TITAN",
+    "stance": "neutral",
+    "confidence": 0.9,
+    "strengths": [
+      {
+        "claim": "Revenue from operations rose to \u20b987,584 crore in FY2026 from \u20b960,456 crore in FY2025, a ~45% increase.",
+        "page": 375
+      },
+      {
+        "claim": "Profit before tax grew to \u20b96,198 crore in FY2026 versus \u20b94,481 crore in FY2025.",
+        "page": 313
+      },
+      {
+        "claim": "The company maintains an AAA credit rating from ICRA, reflecting strong creditworthiness.",
+        "page": 323
+      },
+      {
+        "claim": "Net profit ratio remained healthy at 5.97% in FY2026, only a marginal dip from 6.08% a year earlier.",
+        "page": 359
+      }
+    ],
+    "risks": [
+      {
+        "claim": "The firm faces market, credit and liquidity risks as highlighted in its risk management framework.",
+        "page": 351
+      },
+      {
+        "claim": "Long\u2011term borrowings stand at \u20b993,595 crore as of 31\u202fMar\u202f2026, indicating a sizable debt burden.",
+        "page": 421
+      },
+      {
+        "claim": "Lease liabilities increased to \u20b92,142 crore, adding to off\u2011balance\u2011sheet obligations.",
+        "page": 323
+      },
+      {
+        "claim": "Finance costs rose to \u20b91,180 crore in FY2026, reflecting higher interest expense on the debt base.",
+        "page": 375
+      }
+    ],
+    "summary": "Titan posted robust top\u2011line growth of about 45% and a solid rise in profit before tax, underpinned by an AAA credit rating and stable net profit margins. However, the balance sheet carries a high level of long\u2011term debt and growing lease liabilities, and the company acknowledges exposure to market, credit and liquidity risks. While growth prospects remain attractive, the debt profile tempers enthusiasm, leading to a neutral outlook."
+  },
+  "citation_problems": [],
+  "searches": [
+    {
+      "query": "revenue growth FY2023 FY2024 Titan annual report",
+      "ticker": "TITAN"
+    },
+    {
+      "query": "profit before tax FY2026 Titan",
+      "ticker": "TITAN"
+    },
+    {
+      "query": "total debt Titan 2026",
+      "ticker": "TITAN"
+    },
+    {
+      "query": "risk factors Titan annual report 2025-26",
+      "ticker": "TITAN"
+    }
+  ]
+}

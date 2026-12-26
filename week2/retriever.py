@@ -87,7 +87,9 @@ class DenseRetriever:
           2. Normalise every row to length 1 (divide by its L2 norm), so that a plain
              dot product = cosine similarity. Watch out for dividing by zero.
         """
-        raise NotImplementedError("Finish DenseRetriever.embed in week2/retriever.py")
+        vectors = np.array(list(self.model.embed(texts)))
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        return vectors / np.where(norms == 0, 1, norms)
 
     def search(self, query: str, k: int = 5) -> list[dict]:
         """TODO (Week 2): embed the query, score every chunk, return the top k.
@@ -96,7 +98,9 @@ class DenseRetriever:
         with an extra "score" key, best first.
         Hint: self.vectors @ query_vector gives one score per chunk.
         """
-        raise NotImplementedError("Finish DenseRetriever.search in week2/retriever.py")
+        scores = self.vectors @ self.embed([query])[0]
+        top = np.argsort(scores)[::-1][:k]
+        return [{**self.chunks[i], "score": float(scores[i])} for i in top]
 
 
 def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 5, c: int = 60) -> list[dict]:

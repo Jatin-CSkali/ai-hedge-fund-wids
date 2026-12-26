@@ -65,10 +65,25 @@ def get_technical_snapshot(ticker: str) -> dict:
     return {"ticker": ticker, "as_of": str(df.index[-1].date()), **technical_snapshot(df)}
 
 
-# TODO (Week 3, task 3): add ONE more tool here with @mcp.tool(), for example
-#   - get_relative_strength(ticker): stock's 3-month return minus NIFTY 50's ('^NSEI')
-#   - get_drawdown(ticker): how far the price is below its 1-year peak, in %
-# Write a clear docstring. The LLM only sees the docstring, so that's how it decides when to call it.
+@mcp.tool()
+def get_drawdown(ticker: str) -> dict:
+    """Get how far an NSE stock's latest close is below its highest close of the last 1 year, in %.
+    0 means it is at its 1-year peak; -25 means it has fallen 25% from the peak. Also returns the
+    peak price and date. Use it to judge how deep a fall is. Use NSE tickers ending in .NS, e.g. 'TCS.NS'."""
+    ticker = ticker.strip().upper()
+    if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+        ticker += ".NS"
+    try:
+        df = fetch_prices(ticker, "1y")
+    except Exception as e:
+        return {"error": f"Could not download prices for {ticker}: {e}"}
+    if df.empty:
+        return {"error": f"No price data for {ticker}. Check the ticker spelling."}
+    close = df["Close"]
+    last, peak = float(close.iloc[-1]), float(close.max())
+    return {"ticker": ticker, "as_of": str(df.index[-1].date()), "last_close": round(last, 2),
+            "peak_close_1y": round(peak, 2), "peak_date": str(close.idxmax().date()),
+            "drawdown_pct": round((last / peak - 1) * 100, 2)}
 
 
 if __name__ == "__main__":

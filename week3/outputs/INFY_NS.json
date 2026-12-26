@@ -1,0 +1,93 @@
+{
+  "technical": {
+    "ticker": "INFY.NS",
+    "trend": "downtrend",
+    "momentum": "weak",
+    "signal": "bearish",
+    "key_numbers": [
+      "last_close = 1083.5",
+      "sma_50 = 1141.12",
+      "sma_200 = 1118.91",
+      "rsi_14 = 38.56",
+      "macd = -11.032",
+      "macd_signal = 2.144",
+      "drawdown_pct = -32.99"
+    ],
+    "reasoning": "The price is below both the 50\u2011day (1141.12) and 200\u2011day (1118.91) SMAs, indicating a downtrend. RSI at 38.56 is below neutral and MACD (-11.032) is under its signal line (2.144), showing weak negative momentum, and the stock is down 32.99% from its 1\u2011year high."
+  },
+  "sentiment": {
+    "company": "Infosys Ltd.",
+    "scored_headlines": [
+      {
+        "title": "Infosys subsidiary enters Belgian mortgage technology partnership",
+        "score": 1,
+        "why": "New partnership expands addressable market, likely revenue upside"
+      },
+      {
+        "title": "Infosys employees remain on bench for months after training, says report; IT giant makes 60 office hours mandatory",
+        "score": -1,
+        "why": "Extended bench time signals under\u2011utilisation of staff, pressure on margins"
+      },
+      {
+        "title": "Customers may rely more on AI agents over traditional banking channels in 2027: Infosys global banking head Dennis Gada",
+        "score": 1,
+        "why": "AI focus points to future growth opportunities in banking sector"
+      },
+      {
+        "title": "Infosys Consolidates Three US Units Under Optimum Healthcare IT",
+        "score": 1,
+        "why": "Consolidation expected to cut costs and improve profitability"
+      },
+      {
+        "title": "Infosys shares fall over 2%, down for second consecutive session. What are analysts saying ahead of Q3?",
+        "score": -1,
+        "why": "Share price decline reflects market concern, negative short\u2011term impact"
+      },
+      {
+        "title": "Best IT stocks to buy in 2027: TCS, Infosys, HCL Tech, Coforge, others \u2014 experts suggest 10 shares for up to 16% returns",
+        "score": 1,
+        "why": "Analyst recommendation adds bullish sentiment for the stock"
+      },
+      {
+        "title": "Amazon tops FY26 H-1B approvals; Google, Infosys, TCS post sharp gains",
+        "score": 1,
+        "why": "Higher H\u20111B approvals improve hiring capacity and growth outlook"
+      },
+      {
+        "title": "Infosys, TCS new H-1B approvals jump in FY26, but registrations plunge over 90%",
+        "score": 1,
+        "why": "Approval jump is positive despite registration dip, indicating potential talent pipeline"
+      },
+      {
+        "title": "Infosys, TCS H-1B registrations nosedive over 90% after US imposes steep fee despite rise in FY26 approvals",
+        "score": -1,
+        "why": "Sharp registration decline may limit future hiring, a downside risk"
+      },
+      {
+        "title": "Motilal Oswal sees no Q3 shock for IT stocks, prefers HCLTech, Tech Mahindra and Coforge",
+        "score": 0,
+        "why": "Mentions Infosys but gives neutral outlook"
+      },
+      {
+        "title": "Infosys employees reportedly remain on bench for months amid limited project assignments",
+        "score": -1,
+        "why": "Reinforces bench\u2011time concerns, hurting revenue utilization"
+      },
+      {
+        "title": "Infosys Streamlines US Healthcare IT Operations Through Consolidation of Three Subsidiaries.",
+        "score": 1,
+        "why": "Operational streamlining expected to boost efficiency and margins"
+      }
+    ],
+    "overall_score": 0.3,
+    "signal": "bullish",
+    "main_themes": [
+      "US H\u20111B approvals and registration trends",
+      "Healthcare IT restructuring and consolidation",
+      "Employee bench time and operational efficiency",
+      "New partnerships, AI focus and analyst buy\u2011rating"
+    ],
+    "reasoning": "Infosys saw several positive catalysts \u2013 higher H\u20111B approvals, a new Belgian mortgage\u2011tech partnership, AI\u2011focused banking commentary and analyst buy\u2011rating \u2013 that support revenue growth. However, bench\u2011time concerns, a dip in share price and a sharp fall in H\u20111B registrations temper the optimism. The net effect is a modestly positive outlook for the stock."
+  },
+  "sentiment_problems": []
+}

@@ -37,7 +37,13 @@ def rsi(close: pd.Series, period: int = 14) -> pd.Series:
       6. When avg_loss is 0 (price only went up), RSI must be 100, not NaN or an error.
     Return a Series with the same index as `close`.
     """
-    raise NotImplementedError("Finish rsi in week3/indicators.py")
+    delta = close.diff()
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+    avg_gain = gain.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+    avg_loss = loss.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+    rs = avg_gain / avg_loss
+    return (100 - 100 / (1 + rs)).mask(avg_loss == 0, 100.0)
 
 
 def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> pd.DataFrame:
@@ -49,7 +55,9 @@ def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> p
       hist        = macd_line - signal_line
     Return a DataFrame with columns ["macd", "signal", "hist"] and the same index as `close`.
     """
-    raise NotImplementedError("Finish macd in week3/indicators.py")
+    macd_line = ema(close, fast) - ema(close, slow)
+    signal_line = macd_line.ewm(span=signal, adjust=False).mean()
+    return pd.DataFrame({"macd": macd_line, "signal": signal_line, "hist": macd_line - signal_line})
 
 
 def technical_snapshot(df: pd.DataFrame) -> dict:

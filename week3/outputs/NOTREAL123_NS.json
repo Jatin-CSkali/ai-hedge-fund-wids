@@ -1,0 +1,21 @@
+{
+  "technical": {
+    "ticker": "NOTREAL123.NS",
+    "trend": "sideways",
+    "momentum": "neutral",
+    "signal": "neutral",
+    "key_numbers": [
+      "No price data available for NOTREAL123.NS"
+    ],
+    "reasoning": "The data source returned an error indicating no price data for the ticker, so trend, momentum, and drawdown cannot be assessed."
+  },
+  "sentiment": {
+    "company": "Zzqx Nonexistent Industries",
+    "scored_headlines": [],
+    "overall_score": 0.0,
+    "signal": "neutral",
+    "main_themes": [],
+    "reasoning": "No news headlines were found for Zzqx Nonexistent Industries in the past 7 days. With fewer than three relevant stories, the sentiment analysis defaults to a neutral stance."
+  },
+  "sentiment_problems": []
+}
